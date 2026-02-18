@@ -1,0 +1,27 @@
+---
+import TipColumn from '../components/TipColumn.astro';
+---
+
+<section class="tips">
+    <TipColumn bg="/tip_column_01.jpg" title="Tips para Higiénicos" href="#" />
+    <TipColumn bg="/tip_column_02.jpg" title="Trucos de Cocina" href="#" />
+    <TipColumn bg="/tip_column_03.jpg" title="Manualidades" href="#" />
+    <TipColumn bg="/tip_column_04.jpg" title="Tips de Cuidado" href="#" />
+    <TipColumn bg="/tip_column_05.jpg" title="Tendencias" href="#" />
+</section>
+
+<style>
+    .tips {
+        width: 100%;
+        height: 100dvh;
+        display: flex;
+    }
+
+    @media (max-width: 768px) {
+        .tips {
+            flex-direction: column;
+            height: auto;
+            min-height: 100dvh;
+        }
+    }
+</style>

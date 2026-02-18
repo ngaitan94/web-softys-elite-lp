@@ -1,0 +1,145 @@
+---
+interface Props {
+    bg: string;
+    title: string;
+    href: string;
+}
+
+const {bg, title, href} = Astro.props;
+---
+
+<div class="tip-column">
+    <div class="bg">
+        <img src={bg} alt={title} />
+    </div>
+
+    <h3>{title}</h3>
+    <a href={href}>Descúbrelos aquí</a>
+</div>
+
+<style>
+    .tip-column {
+        flex: 1;
+        min-height: 100dvh;
+        padding: 2rem;
+        padding-bottom: 10rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+
+        position: relative;
+        z-index: var(--base-layer);
+    }
+
+    .tip-column .bg {
+        width: 100%;
+        height: 100%;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    /* Overlay fijo para legibilidad del texto (gradiente desde abajo) */
+    .tip-column .bg::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 35%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .tip-column .bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .tip-column:hover .bg::after {
+        opacity: .4;
+    }
+
+    .tip-column .bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tip-column h3 {
+        font-size: 1.7rem;
+        color: var(--color-light);
+        margin-bottom: 1.5rem;
+    }
+
+    .tip-column a {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--color-light);
+        padding: 1rem 2rem;
+        border: 1px solid #ffffff;
+        margin-bottom: 1rem;
+        transition: var(--transition);
+    }
+
+    .tip-column a:hover {
+        background-color: #ffffff;
+        color: var(--color-primary);
+    }
+
+    .tip-column:hover a {
+        margin-bottom: 2rem;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+        .tip-column .bg img {
+            object-position: top;
+        }
+
+        .tip-column {
+            min-height: 50dvh;
+            padding: 1.25rem;
+            padding-bottom: 4rem;
+        }
+
+        .tip-column h3 {
+            font-size: 1.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-column a {
+            font-size: 1.4rem;
+            padding: 0.875rem 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-column:hover a {
+            margin-bottom: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .tip-column {
+            min-height: 44dvh;
+            padding: 1rem;
+            padding-bottom: 3rem;
+        }
+
+        .tip-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tip-column a {
+            font-size: 1.3rem;
+            padding: 0.75rem 1.25rem;
+        }
+    }
+</style>
